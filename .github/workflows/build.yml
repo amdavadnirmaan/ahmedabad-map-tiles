@@ -1,0 +1,39 @@
+name: Build Ahmedabad map tiles
+on:
+  workflow_dispatch:
+  push:
+    paths: ['build.py', '.github/workflows/build.yml']
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - name: Tools
+        run: |
+          pip install --break-system-packages overturemaps
+          sudo apt-get update -q && sudo apt-get install -y -q libsqlite3-dev zlib1g-dev
+          git clone -q --depth 1 https://github.com/felt/tippecanoe /tmp/tc && make -C /tmp/tc -j4 >/dev/null && sudo make -C /tmp/tc install >/dev/null
+      - name: Download open map data
+        run: |
+          mkdir -p raw geo out
+          for t in building segment water land_use land infrastructure division place; do
+            for k in 1 2 3; do overturemaps download --bbox=72.40,22.88,72.75,23.24 -f geojsonseq -t $t -o raw/$t.geojsonseq && break; sleep 10; done
+          done
+          ls -la raw
+      - name: Layers
+        run: python3 build.py
+      - name: Tiles
+        run: |
+          L=""; for f in land water wline road rail lbl tree; do [ -f geo/$f.geojsonl ] && L="$L -L$f:geo/$f.geojsonl"; done
+          tippecanoe -q -f -e out/base -Z8 -z14 -pk -pf --no-tile-compression --simplification=4 --drop-smallest-as-needed --coalesce -ai -P $L || tippecanoe -f -e out/base -Z8 -z14 -pk -pf --no-tile-compression $L
+          tippecanoe -f -e out/bld -Z13 -z15 -pk -pf --no-tile-compression --no-simplification-of-shared-nodes -Lb:geo/b.geojsonl || tippecanoe -f -e out/bld -Z13 -z15 -pk -pf --no-tile-compression -Lb:geo/b.geojsonl
+          find out -name '*.pbf' | wc -l; du -sh out/base out/bld
+          find out -name '*.pbf' -printf '%s %p\n' | sort -rn | head -8
+      - name: Save
+        run: |
+          rm -rf v1 && mkdir v1 && cp -r out/* v1/
+          git config user.name map-bot && git config user.email map-bot@users.noreply.github.com
+          git add v1 && git commit -qm "Map tiles" && git push
