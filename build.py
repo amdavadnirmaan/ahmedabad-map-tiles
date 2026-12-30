@@ -60,6 +60,7 @@ for f in rd('segment'):
         w('rail',g,{'k':k,'br':1 if 'is_bridge' in fl else None,'tn':1 if 'is_tunnel' in fl else None,'n':a},9 if k!='x' else 13);rc['rail_'+cl]+=1;continue
     if st!='road':continue
     fl=json.dumps(p.get('road_flags') or []);k=K.get(cl,7);lk='is_link' in fl
+    if k>4 and re.search('Ring Road|Highway|Expressway|Flyover|NH ?\\d',a) and not re.search('[Ss]ervice',a) and cl=='unknown':k=2 if not lk else 4
     sub=json.dumps(p.get('subclass') or '')
     if k==9 and ('sidewalk' in sub or 'crosswalk' in sub):continue
     w('road',g,{'k':k,'l':1 if lk else None,'br':1 if 'is_bridge' in fl else None,'tn':1 if 'is_tunnel' in fl else None,'uc':1 if 'under_construction' in fl else None,'n':a,'gu':gu,'en':en if en!=a else ''},Z[k]+(2 if lk and k<5 else 0));rc[cl]+=1
