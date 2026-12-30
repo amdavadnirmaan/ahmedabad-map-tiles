@@ -1,0 +1,16 @@
+{
+"name": "out/bld",
+"description": "out/bld",
+"version": "2",
+"minzoom": "13",
+"maxzoom": "15",
+"center": "72.592163,23.024132,15",
+"bounds": "72.398948,22.878429,72.750339,23.240685",
+"antimeridian_adjusted_bounds": "72.398948,22.878429,72.750339,23.240685",
+"type": "overlay",
+"strategies": "[{},{},{},{},{},{},{},{},{},{},{},{},{},{\"tiny_polygons\":7},{\"tiny_polygons\":62},{\"tiny_polygons\":772}]",
+"format": "pbf",
+"generator": "tippecanoe v2.82.0",
+"generator_options": "tippecanoe -f -e out/bld -Z13 -z15 -pk -pf --no-tile-compression --no-simplification-of-shared-nodes -Lb:geo/b.geojsonl",
+"json": "{\"vector_layers\":[{\"id\":\"b\",\"description\":\"\",\"minzoom\":13,\"maxzoom\":15,\"fields\":{\"c\":\"Number\",\"h\":\"Number\"}}],\"tilestats\":{\"layerCount\":1,\"layers\":[{\"layer\":\"b\",\"count\":715236,\"geometry\":\"Polygon\",\"attributeCount\":2,\"attributes\":[{\"attribute\":\"c\",\"count\":9,\"type\":\"number\",\"values\":[0,1,2,3,4,5,6,7,8],\"min\":0,\"max\":8},{\"attribute\":\"h\",\"count\":50,\"type\":\"number\",\"values\":[1,10,10.4,109.6,116,12,122,13.5,13.6,138.4,15,16,16.5,16.8,18,20,22,23.2,26.4,29.6,3.4,3.6,32.8,36,39.2,4,42.3,42.4,45.6,48.8,5,50,52,55.2,58.4,6,6.8,60,61.6,64.8,68,7,7.2,71.2,78,8,80.8,9,9.5,93.6],\"min\":1,\"max\":138.4}]}]}}"
+}
